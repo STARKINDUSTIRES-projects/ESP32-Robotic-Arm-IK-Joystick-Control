@@ -25,20 +25,16 @@ jobs:
 
       - name: Install Buildozer & Cython
         run: |
-          pip install buildozer
-          pip install cython==0.29.33
-
-      - name: Auto-accept Android SDK Licenses
-        run: |
-          mkdir -p ~/.buildozer/android/platform/android-sdk/licenses
-          yes | buildozer android debug || true
+          pip install --upgrade pip
+          pip install "cython<3.0.0" buildozer
 
       - name: Build APK with Buildozer
+        env:
+          ACCEPT_BUILD_TOOLS_CHECKSUM: "true"
         run: |
-          yes | buildozer -v android debug
-
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: RobotArm-Android-APK
-          path: bin/*.apk
+          # Use expect/yes safely inside buildozer execution
+          buildozer -v android debug <<EOF
+          y
+          y
+          y
+          EOF
