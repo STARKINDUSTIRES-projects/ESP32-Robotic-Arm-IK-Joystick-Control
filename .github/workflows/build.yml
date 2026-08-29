@@ -28,9 +28,14 @@ jobs:
           pip install buildozer
           pip install cython==0.29.33
 
+      - name: Auto-accept Android SDK Licenses
+        run: |
+          mkdir -p ~/.buildozer/android/platform/android-sdk/licenses
+          yes | buildozer android debug || true
+
       - name: Build APK with Buildozer
         run: |
-          buildozer -v android debug
+          yes | buildozer -v android debug
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
