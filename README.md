@@ -66,6 +66,14 @@ The system supports both manual joint control and Cartesian coordinate-based pos
 
 Total nominal link length: 480 mm.
 
+## Images Of Half Completed 3-DoF Arm
+
+<img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/000ae20e-206a-42eb-9652-7843cfe7baca" />
+<img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/6fdb9cfd-6b6d-47b4-94eb-bf95b46126f2" />
+<img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/7f700e56-bfae-41d2-ae23-45d58aa62f45" />
+<img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/4a45c87c-bd9f-455a-a141-b4e3ca21fe14" />
+
+
 ## System Architecture
 
 The project consists of three major subsystems:
